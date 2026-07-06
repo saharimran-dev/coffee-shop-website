@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearth &amp; Bean — Neighborhood Coffeehouse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6EEE1;
+    --paper:#FCF8F0;
+    --tan:#DCC3A0;
+    --tan-soft:#E9D8BD;
+    --terracotta:#BD6B3E;
+    --terracotta-dark:#A2592F;
+    --espresso:#3A2A1E;
+    --espresso-soft:#5C4636;
+    --gold:#C99A4B;
+    --max:1180px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Work Sans', sans-serif;
+    background:var(--cream);
+    color:var(--espresso);
+    line-height:1.6;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img{display:block;max-width:100%;}
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px;}
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--espresso);
+  }
+
+  .eyebrow{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--terracotta-dark);
+    margin-bottom:14px;
+  }
+
+  .ring-mark{flex-shrink:0;display:block;}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Work Sans', sans-serif;
+    font-weight:500;
+    font-size:15px;
+    padding:13px 26px;
+    border-radius:999px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+  }
+  .btn-primary{
+    background:var(--terracotta);
+    color:#FBF3E8;
+    box-shadow:0 10px 24px -10px rgba(189,107,62,.65);
+  }
+  .btn-primary:hover{background:var(--terracotta-dark); transform:translateY(-1px);}
+  .btn-ghost{
+    background:transparent;
+    color:var(--espresso);
+    border-color:var(--tan);
+  }
+  .btn-ghost:hover{border-color:var(--terracotta); color:var(--terracotta-dark);}
+
+  /* ---------- Header ---------- */
+  header.site-header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(246,238,225,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(220,195,160,0.6);
+    transition:padding .25s ease;
+  }
+  .header-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    max-width:var(--max); margin:0 auto;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-weight:600; font-size:21px;
+    color:var(--espresso);
+  }
+  .logo svg{flex-shrink:0;}
+  nav.main-nav{display:flex; align-items:center; gap:34px;}
+  nav.main-nav a{
+    font-size:14.5px; font-weight:500; color:var(--espresso-soft);
+    position:relative; padding-bottom:4px;
+  }
+  nav.main-nav a:hover{color:var(--terracotta-dark);}
+  .header-actions{display:flex; align-items:center; gap:18px;}
+  .nav-toggle{display:none; background:none; border:none; cursor:pointer; padding:6px;}
+  .nav-toggle span{display:block; width:22px; height:2px; background:var(--espresso); margin:5px 0; border-radius:2px;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:168px 0 100px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:64px; align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(40px,5.4vw,64px);
+    line-height:1.04;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--terracotta); font-weight:500;
+  }
+  .hero p.lede{
+    font-size:17.5px; color:var(--espresso-soft); max-width:440px; margin-bottom:34px;
+  }
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+
+  .hero-art{position:relative;}
+  .hero-art .ring-bg{
+    position:absolute; top:-40px; right:-50px; width:340px; height:340px; z-index:0;
+    opacity:.55;
+  }
+  .hero-frame{
+    position:relative; z-index:1;
+    border-radius:26px; overflow:hidden;
+    box-shadow:0 40px 70px -30px rgba(58,42,30,.45);
+    border:6px solid var(--paper);
+    transform:rotate(1.2deg);
+  }
+  .hero-frame img{width:100%; height:460px; object-fit:cover;}
+  .hero-tag{
+    position:absolute; bottom:-22px; left:-26px; z-index:2;
+    background:var(--paper); border:1px solid var(--tan-soft);
+    border-radius:14px; padding:14px 18px;
+    box-shadow:0 16px 30px -16px rgba(58,42,30,.3);
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--espresso-soft);
+    max-width:190px;
+  }
+  .hero-tag strong{display:block; font-family:'Fraunces',serif; font-size:15px; color:var(--espresso); margin-bottom:2px;}
+
+  /* ---------- Section shared ---------- */
+  section{padding:108px 0;}
+  .section-head{max-width:560px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(30px,3.6vw,42px); line-height:1.1;}
+  .section-head p{color:var(--espresso-soft); font-size:16px; margin-top:14px;}
+
+  /* divider ring between sections */
+  .divider{
+    display:flex; justify-content:center; padding:0 0 0;
+    opacity:.5;
+  }
+
+  /* ---------- About ---------- */
+  .about{background:var(--paper); border-top:1px solid var(--tan-soft); border-bottom:1px solid var(--tan-soft);}
+  .about .wrap{display:grid; grid-template-columns:0.85fr 1.15fr; gap:70px; align-items:center;}
+  .about-art{position:relative;}
+  .about-art .ring-bg{
+    position:absolute; bottom:-50px; left:-50px; width:260px; height:260px; opacity:.5; z-index:0;
+  }
+  .about-art img{
+    position:relative; z-index:1;
+    border-radius:22px; width:100%; height:480px; object-fit:cover;
+    box-shadow:0 36px 60px -28px rgba(58,42,30,.4);
+  }
+  .about-copy p.story{font-size:16.5px; color:var(--espresso-soft); margin-bottom:30px; max-width:480px;}
+  .feature-chips{display:flex; flex-wrap:wrap; gap:12px;}
+  .chip{
+    display:flex; align-items:center; gap:8px;
+    background:var(--cream); border:1px solid var(--tan-soft);
+    border-radius:999px; padding:9px 16px;
+    font-size:13.5px; font-weight:500; color:var(--espresso-soft);
+  }
+  .chip svg{flex-shrink:0;}
+
+  /* ---------- Menu ---------- */
+  .menu .section-head{margin-left:auto; margin-right:auto; text-align:center;}
+  .menu .section-head .eyebrow{justify-content:center;}
+  .featured-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-bottom:64px;
+  }
+  .feature-card{
+    display:grid; grid-template-columns:130px 1fr; gap:20px;
+    background:var(--paper); border:1px solid var(--tan-soft);
+    border-radius:20px; padding:18px;
+    box-shadow:0 18px 40px -26px rgba(58,42,30,.25);
+  }
+  .feature-card img{width:130px; height:130px; object-fit:cover; border-radius:14px;}
+  .feature-card .fc-top{display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:6px;}
+  .feature-card h3{font-size:19px;}
+  .feature-card .price{font-family:'JetBrains Mono', monospace; color:var(--terracotta-dark); font-size:15px; white-space:nowrap;}
+  .feature-card p{font-size:14px; color:var(--espresso-soft);}
+
+  .board{
+    background:var(--espresso); color:var(--cream);
+    border-radius:26px; padding:48px 50px;
+  }
+  .board-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; flex-wrap:wrap; gap:10px;}
+  .board-head h3{color:var(--cream); font-size:22px;}
+  .board-head span{font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:.1em; color:var(--tan); text-transform:uppercase;}
+  .board-list{margin-top:22px; display:grid; gap:0;}
+  .board-row{
+    display:flex; align-items:baseline; gap:14px;
+    padding:16px 0; border-bottom:1px dashed rgba(220,195,160,0.3);
+  }
+  .board-row:last-child{border-bottom:none;}
+  .board-row .name{font-weight:500; font-size:16px; white-space:nowrap;}
+  .board-row .note{flex:1; font-size:13.5px; color:#CBB89E; overflow:hidden; white-space:nowrap;}
+  .board-row .price{font-family:'JetBrains Mono', monospace; font-size:14.5px; color:var(--gold); white-space:nowrap;}
+
+  /* ---------- Gallery ---------- */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    grid-template-rows:200px 200px;
+    gap:18px;
+  }
+  .gallery-grid img{width:100%; height:100%; object-fit:cover; border-radius:18px; transition:transform .4s ease;}
+  .gallery-grid a{overflow:hidden; border-radius:18px; display:block;}
+  .gallery-grid a:hover img{transform:scale(1.06);}
+  .g1{grid-column:1 / 3; grid-row:1 / 3;}
+  .g2{grid-column:3 / 5; grid-row:1 / 2;}
+  .g3{grid-column:3 / 4; grid-row:2 / 3;}
+  .g4{grid-column:4 / 5; grid-row:2 / 3;}
+
+  /* ---------- Visit ---------- */
+  .visit{background:var(--paper); border-top:1px solid var(--tan-soft);}
+  .visit .wrap{display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px;}
+  .visit-info dl{display:grid; grid-template-columns:auto 1fr; gap:10px 18px; margin-top:28px;}
+  .visit-info dt{font-family:'JetBrains Mono', monospace; font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--terracotta-dark); padding-top:3px;}
+  .visit-info dd{color:var(--espresso-soft); font-size:15px;}
+  .hours-row{display:flex; justify-content:space-between; max-width:280px; font-size:14.5px; padding:7px 0; border-bottom:1px solid var(--tan-soft);}
+  .hours-row span:first-child{color:var(--espresso-soft);}
+  .hours-row span:last-child{font-family:'JetBrains Mono', monospace; font-size:13.5px;}
+
+  form.contact-form{
+    background:var(--cream); border:1px solid var(--tan-soft);
+    border-radius:22px; padding:36px;
+    display:grid; gap:18px;
+  }
+  .field{display:flex; flex-direction:column; gap:7px;}
+  .field label{font-size:13px; font-weight:500; color:var(--espresso-soft);}
+  .field input, .field textarea{
+    border:1px solid var(--tan); border-radius:10px;
+    padding:12px 14px; font-family:'Work Sans', sans-serif; font-size:14.5px;
+    background:var(--paper); color:var(--espresso);
+    resize:vertical;
+  }
+  .field input:focus, .field textarea:focus{outline:2px solid var(--terracotta); outline-offset:1px;}
+  form.contact-form .btn{justify-self:start;}
+  .form-note{font-size:12.5px; color:var(--espresso-soft); margin-top:-6px;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--espresso); color:var(--tan-soft); padding:64px 0 30px;}
+  .footer-top{display:flex; justify-content:space-between; gap:50px; flex-wrap:wrap; padding-bottom:40px; border-bottom:1px solid rgba(220,195,160,.18);}
+  .footer-brand{max-width:280px;}
+  .footer-brand .logo{color:var(--cream); margin-bottom:12px;}
+  .footer-brand p{font-size:14px; color:#CBB89E;}
+  .footer-cols{display:flex; gap:60px; flex-wrap:wrap;}
+  .footer-col h4{font-family:'JetBrains Mono', monospace; font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--gold); margin-bottom:14px;}
+  .footer-col a{display:block; font-size:14.5px; color:var(--tan-soft); margin-bottom:10px;}
+  .footer-col a:hover{color:var(--cream);}
+  .footer-social{display:flex; gap:12px;}
+  .footer-social a{
+    width:36px; height:36px; border-radius:50%; border:1px solid rgba(220,195,160,.3);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .footer-social a:hover{border-color:var(--gold); color:var(--gold);}
+  .footer-bottom{display:flex; justify-content:space-between; gap:14px; padding-top:24px; font-size:13px; color:#9C8164; flex-wrap:wrap;}
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 920px){
+    .hero .wrap, .about .wrap, .visit .wrap{grid-template-columns:1fr;}
+    .hero{padding-top:140px;}
+    .hero-art{order:-1;}
+    .hero-frame img{height:320px;}
+    .featured-grid{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr); grid-template-rows:160px 160px 160px;}
+    .g1{grid-column:1/3; grid-row:1/2;}
+    .g2{grid-column:1/2; grid-row:2/3;}
+    .g3{grid-column:2/3; grid-row:2/3;}
+    .g4{grid-column:1/3; grid-row:3/4;}
+    .footer-top{flex-direction:column;}
+  }
+  @media (max-width: 760px){
+    nav.main-nav{
+      position:fixed; top:69px; left:0; right:0; background:var(--cream);
+      flex-direction:column; align-items:flex-start; gap:0;
+      padding:10px 32px 18px; border-bottom:1px solid var(--tan-soft);
+      transform:translateY(-110%); transition:transform .25s ease; z-index:99;
+    }
+    nav.main-nav.open{transform:translateY(0);}
+    nav.main-nav a{padding:12px 0; width:100%; border-bottom:1px solid var(--tan-soft);}
+    .nav-toggle{display:block;}
+    .header-actions .btn-primary{padding:10px 18px; font-size:13.5px;}
+    .feature-card{grid-template-columns:90px 1fr;}
+    .feature-card img{width:90px; height:90px;}
+    .board{padding:32px 24px;}
+    .board-row .note{display:none;}
+    section{padding:80px 0;}
+    .hero{padding-bottom:70px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#home" class="logo">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <path d="M5 10h14v4.5C19 19 15.5 22 12 22s-7-3-7-7.5V10z" stroke="#BD6B3E" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M19 11.5h1.6c1.3 0 2.4 1 2.4 2.3 0 1.6-1.3 2.7-2.7 2.7H19" stroke="#BD6B3E" stroke-width="1.6"/>
+        <path d="M9 4.5c-.8.8-.8 1.6 0 2.4M13 4.5c-.8.8-.8 1.6 0 2.4" stroke="#C99A4B" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      Hearth &amp; Bean
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#story">Our Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Visit</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#visit" class="btn btn-primary">Visit Us</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <svg class="ring-mark" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" stroke="#BD6B3E" stroke-width="1.4" fill="none"/><circle cx="9" cy="9" r="3.4" stroke="#BD6B3E" stroke-width="1.2" fill="none" opacity=".6"/></svg>
+          Neighborhood Coffeehouse
+        </div>
+        <h1>Where mornings<br>slow <em>down.</em></h1>
+        <p class="lede">Small-batch roasted, slow-poured, and served in a room built for lingering. Hearth &amp; Bean is the corner table you didn't know you were looking for.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">See the menu</a>
+          <a href="#visit" class="btn btn-ghost">Find us</a>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <svg class="ring-bg" viewBox="0 0 340 340" fill="none">
+          <ellipse cx="170" cy="170" rx="150" ry="140" stroke="#BD6B3E" stroke-width="2" transform="rotate(-6 170 170)"/>
+          <ellipse cx="178" cy="160" rx="110" ry="104" stroke="#C99A4B" stroke-width="1.4" transform="rotate(4 178 160)" opacity=".7"/>
+        </svg>
+        <div class="hero-frame">
+          <img src="https://images.unsplash.com/photo-1761271046396-97d231b59dd7?q=80&w=1100&auto=format&fit=crop" alt="Barista pouring latte art into a warm-toned ceramic cup">
+        </div>
+        <div class="hero-tag">
+          <strong>Today's pour</strong>
+          Ethiopia Guji · floral, stone fruit, soft acidity
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STORY / ABOUT ============ -->
+  <section class="about" id="story">
+    <div class="wrap">
+      <div class="about-art">
+        <svg class="ring-bg" viewBox="0 0 260 260" fill="none">
+          <circle cx="130" cy="130" r="118" stroke="#BD6B3E" stroke-width="2"/>
+          <circle cx="120" cy="138" r="84" stroke="#C99A4B" stroke-width="1.4" opacity=".7"/>
+        </svg>
+        <img src="https://images.unsplash.com/photo-1752756992329-961db6366376?q=80&w=900&auto=format&fit=crop" alt="Cozy coffee shop interior with warm window light and wooden tables">
+      </div>
+
+      <div class="about-copy reveal">
+        <div class="eyebrow">
+          <svg class="ring-mark" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" stroke="#BD6B3E" stroke-width="1.4" fill="none"/></svg>
+          Our Story
+        </div>
+        <h2>Started with one<br>borrowed espresso machine.</h2>
+        <p class="story">Hearth &amp; Bean opened as a single table and a secondhand La Marzocco in 2017. We roast in small batches a few times a week, source direct from growers we've actually met, and still pull every shot by hand. No syrup pumps, no rush — just good beans, warm light, and a place to put your phone down for an hour.</p>
+        <div class="feature-chips">
+          <div class="chip"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7l3.5 3.5L12 4" stroke="#BD6B3E" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Small-batch roasted</div>
+          <div class="chip"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7l3.5 3.5L12 4" stroke="#BD6B3E" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Direct-trade beans</div>
+          <div class="chip"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7l3.5 3.5L12 4" stroke="#BD6B3E" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Open every day</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MENU ============ -->
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">
+          <svg class="ring-mark" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" stroke="#BD6B3E" stroke-width="1.4" fill="none"/></svg>
+          From the Counter
+        </div>
+        <h2>This week's pour</h2>
+        <p>Two on rotation right now, plus the rest of the board for everything else you're craving.</p>
+      </div>
+
+      <div class="featured-grid">
+        <div class="feature-card reveal">
+          <img src="https://images.unsplash.com/photo-1758593386033-cb1f842d550c?q=80&w=400&auto=format&fit=crop" alt="Barista pulling an espresso shot at the counter">
+          <div>
+            <div class="fc-top"><h3>The Hearth Latte</h3><span class="price">$4.75</span></div>
+            <p>Double ristretto, steamed oat milk, a whisper of toasted honey. Our most-ordered cup, for good reason.</p>
+          </div>
+        </div>
+        <div class="feature-card reveal">
+          <img src="https://images.unsplash.com/photo-1712251769294-16163363ebef?q=80&w=400&auto=format&fit=crop" alt="Freshly roasted single-origin coffee beans">
+          <div>
+            <div class="fc-top"><h3>Single-Origin Pour-Over</h3><span class="price">$5.25</span></div>
+            <p>Hand-poured to order. Ask what's on the shelf — it changes with the harvest.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="board reveal">
+        <div class="board-head">
+          <h3>The Board</h3>
+          <span>Updated weekly</span>
+        </div>
+        <div class="board-list">
+          <div class="board-row"><span class="name">Cappuccino</span><span class="note">classic, dry foam</span><span class="price">$4.25</span></div>
+          <div class="board-row"><span class="name">Maple Cortado</span><span class="note">house maple syrup, equal parts</span><span class="price">$4.50</span></div>
+          <div class="board-row"><span class="name">Cold Brew</span><span class="note">18-hour steep, served over ice</span><span class="price">$4.00</span></div>
+          <div class="board-row"><span class="name">Matcha Oat Latte</span><span class="note">ceremonial grade</span><span class="price">$5.00</span></div>
+          <div class="board-row"><span class="name">Almond Croissant</span><span class="note">baked fresh each morning</span><span class="price">$4.25</span></div>
+          <div class="board-row"><span class="name">Brown Butter Banana Bread</span><span class="note">a slice with cultured butter</span><span class="price">$3.75</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="gallery" id="gallery">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">
+          <svg class="ring-mark" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" stroke="#BD6B3E" stroke-width="1.4" fill="none"/></svg>
+          A Peek Inside
+        </div>
+        <h2>Around the shop</h2>
+      </div>
+      <div class="gallery-grid reveal">
+        <a class="g1"><img src="https://images.unsplash.com/photo-1676362536932-53df8ad0015a?q=80&w=900&auto=format&fit=crop" alt="Croissant and coffee on a table"></a>
+        <a class="g2"><img src="https://images.unsplash.com/photo-1745455751223-21cc1fe7af3f?q=80&w=700&auto=format&fit=crop" alt="Iced coffee on a wooden table"></a>
+        <a class="g3"><img src="https://images.unsplash.com/photo-1712251769294-16163363ebef?q=80&w=420&h=420&auto=format&fit=crop" alt="Close-up of roasted coffee beans"></a>
+        <a class="g4"><img src="https://images.unsplash.com/photo-1758593386033-cb1f842d550c?q=80&w=420&h=420&auto=format&fit=crop" alt="Barista at the espresso machine"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VISIT ============ -->
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="visit-info reveal">
+        <div class="eyebrow">
+          <svg class="ring-mark" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" stroke="#BD6B3E" stroke-width="1.4" fill="none"/></svg>
+          Visit Us
+        </div>
+        <h2>Come sit with us.</h2>
+
+        <dl>
+          <dt>Address</dt>
+          <dd>24 Maple Street, Riverside District</dd>
+          <dt>Phone</dt>
+          <dd>(555) 014-0192</dd>
+          <dt>Email</dt>
+          <dd>hello@hearthandbean.com</dd>
+        </dl>
+
+        <div style="margin-top:28px;">
+          <div class="hours-row"><span>Mon – Fri</span><span>7:00 – 18:00</span></div>
+          <div class="hours-row"><span>Saturday</span><span>8:00 – 18:00</span></div>
+          <div class="hours-row"><span>Sunday</span><span>8:00 – 15:00</span></div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm">
+        <h3 style="font-size:19px;">Send us a note</h3>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" placeholder="Tell us what's on your mind..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send message</button>
+        <p class="form-note">This is a demo form — connect it to your email or booking service to go live.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">
+          <svg width="24" height="24" viewBox="0 0 26 26" fill="none">
+            <path d="M5 10h14v4.5C19 19 15.5 22 12 22s-7-3-7-7.5V10z" stroke="#C99A4B" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M19 11.5h1.6c1.3 0 2.4 1 2.4 2.3 0 1.6-1.3 2.7-2.7 2.7H19" stroke="#C99A4B" stroke-width="1.6"/>
+          </svg>
+          Hearth &amp; Bean
+        </div>
+        <p>A neighborhood coffeehouse for slow mornings and long conversations. Open every day, 7am till close.</p>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="#home">Home</a>
+          <a href="#story">Our Story</a>
+          <a href="#menu">Menu</a>
+          <a href="#gallery">Gallery</a>
+        </div>
+        <div class="footer-col">
+          <h4>Visit</h4>
+          <a href="#visit">Hours &amp; Location</a>
+          <a href="#visit">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Follow</h4>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a>
+            <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M14 9h2.5V6.2H14c-2 0-3.2 1.3-3.2 3.3v1.8H8.5V14H10.8v8h2.7v-8h2.3l.4-2.7h-2.7V9.6c0-.5.2-.6.5-.6Z" fill="currentColor"/></svg></a>
+            <a href="#" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Hearth &amp; Bean Coffeehouse. All rights reserved.</span>
+      <span>Brewed with care, one cup at a time.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+  mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mainNav.classList.remove('open')));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // demo contact form
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    alert("Thanks! This is a demo form — wire it up to your email service to start receiving messages.");
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
